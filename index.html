@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artsoversikt</title>
+<meta name="claude:search" content="Artsoversikt teller hvor mange fuglearter en observatør har registrert i Artsobservasjoner. Brukeren skriver navnet sitt og ser antallet med stor skrift for valgt år, totalt eller innen fylke, kommune og lokalitet. Blå flate med en blyantskisse av fuglen varsler. Årsliste, krysseliste, fuglelogg.">
+<meta name="theme-color" content="#1b5fae">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1624);--ink:light-dark(#0d1f33,#e9f2fb);--mut:light-dark(#4b6078,#a4b9cf);--blue:light-dark(#1b5fae,#123f78);--edge:light-dark(#1b5fae,#7db4ee);--bar:light-dark(#cbe1f8,#1d4470);--line:light-dark(#d8e4f0,#22384f);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1,h2,output{font-family:system-ui,sans-serif;margin:0}
+button,select,input{font:inherit;color:inherit;min-height:44px}
+button{cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.w{max-width:860px;margin:auto;padding-inline:18px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--blue);color:var(--on);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px}
+.top h1{font-size:20px;font-weight:700;line-height:1.1}
+.yr{display:flex;align-items:center}
+.yr button{width:44px;border:0;background:none;font-size:26px;line-height:1}.yr button:disabled{opacity:.35}
+.yr select{background:#0003;border:0;border-radius:10px;padding:0 10px;font-weight:600}.yr option{color:#0d1f33;background:#fff}
+.lv{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,auto);background:#0003;border-radius:14px;padding:4px;margin-top:10px}
+.lv button{border:0;background:none;border-radius:10px;padding:0 4px;font-size:15px;font-weight:600}
+.lv [aria-pressed=true]{background:#fff;color:#154a89}
+.hero{position:relative;padding-top:14px;padding-bottom:30px}
+#num{display:block;pointer-events:none;font-size:clamp(150px,46vw,290px);font-weight:700;line-height:.86;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#lab{font-size:22px;line-height:1.2;margin:14px 0 0;max-width:62%;font-weight:600}#sub{margin:4px 0 0;max-width:62%;font-size:15px}
+.bird{position:absolute;right:0;bottom:0;width:min(42%,215px);height:auto}
+#ref{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;background:none;border-radius:99px;padding:0 18px;margin-top:14px;font-weight:600;position:relative;z-index:1}#ref:disabled{opacity:.75;cursor:default}#ref svg{width:18px;height:18px}#ref.on svg{animation:s 1.2s linear infinite}@keyframes s{to{transform:rotate(1turn)}}#rs2{margin:8px 0 0;max-width:56%;font-size:14px}
+</style>
+<header><div class="w top"><h1>Artsoversikt</h1>
+<div class="yr"><button id="prev" aria-label="Forrige år">‹</button><select id="year" aria-label="År"></select><button id="next" aria-label="Neste år">›</button></div></div>
+<div class="w"><div class="lv" id="lv" role="group" aria-label="Område"><button data-l="t">Totalt</button><button data-l="f">Fylke</button><button data-l="k">Kommune</button><button data-l="l">Lokalitet</button></div></div>
+<div class="w hero"><output id="num">–</output><p id="lab">Henter data …</p><p id="sub"></p>
+<button id="ref" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><span>Oppdater</span></button><p id="rs2" role="status"></p>
+<svg class="bird" viewBox="0 0 240 270" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 38C82 20 112 19 122 42C134 64 161 90 163 130C163 160 148 182 126 189C100 193 80 172 76 142C73 114 85 98 77 84C66 78 60 68 60 56C61 48 65 42 70 38Z" fill="#fdfcf7"/>
+<path d="M62 52C68 24 112 16 123 43C136 66 162 92 164 132C146 122 122 102 108 72C96 60 78 52 62 52Z" fill="#aebccb"/>
+<path d="M146 172L170 166L222 250L206 260Z" fill="#fdfcf7"/><path d="M150 170L168 167L215 249L207 254Z" fill="#141c27"/>
+<path d="M114 92C138 94 162 122 174 170C177 180 181 190 182 198C158 186 128 154 114 92Z" fill="#141c27"/><path d="M137 126L158 140L160 152L141 139Z" fill="#fdfcf7"/>
+<path d="M60 57C74 49 96 50 116 60C114 69 104 72 94 69C82 67 70 66 60 64Z" fill="#141c27"/>
+<path d="M63 52C50 50 41 57 42 71C48 66 55 66 62 65Z" fill="#2b3745"/>
+<circle cx="80" cy="58.500" r="4.600" fill="#141c27" stroke="#fdfcf7" stroke-width="1.300"/><circle cx="78.700" cy="57" r="1.300" fill="#fff"/>
+<path d="M4 216C62 200 150 206 238 216" stroke="#0b2747" stroke-width="8"/><path d="M58 207L44 182M196 212L216 192M30 211L20 232" stroke="#0b2747" stroke-width="4"/>
+<path d="M112 189L106 206M124 189L122 207M98 206l12 1M114 207l14 1" stroke="#141c27" stroke-width="4"/>
+<g stroke="#0b1a2c" stroke-width="1.700"><path d="M68 40C82 18 113 17 123 41C136 66 163 92 165 131C165 161 148 184 126 190C99 194 78 173 75 142C72 113 84 98 76 85"/><path d="M71 36C86 20 108 19 120 38M79 172C88 186 106 194 128 187M73 122C74 148 82 170 96 182" opacity=".6"/><path d="M42 72C40 56 50 49 64 51"/><path d="M146 176L206 261L224 250L172 164M117 94C124 130 146 172 184 200"/></g>
+<g stroke="#0b1a2c" stroke-width="1.100" opacity=".55"><path d="M84 34l10 10M94 29l14 15M105 28l12 15M116 54l10 12M124 66l12 14M132 80l14 15M144 92l10 14M86 150l8 10M90 162l9 10M98 172l10 9M84 136l6 8M108 180l10 6M80 98l4 10M80 110l3 9"/></g>
+<g stroke="#8fa3b8" stroke-width="1.200"><path d="M130 112C144 134 158 158 174 188M124 108C134 136 150 164 172 190M168 180L208 246"/></g>
+<g stroke="#cfe4fb" stroke-width="1" opacity=".55"><path d="M8 224C70 210 150 215 234 224M14 209C60 197 130 199 190 205"/></g></svg>
+</div></header>
+<style>
+main{padding-block:26px 40px}section{margin-bottom:34px}h2{font-size:24px;line-height:1.15;margin-bottom:10px}
+.find{width:100%;border:1px solid var(--mut);border-radius:10px;background:var(--bg);padding:0 14px;margin-bottom:8px;font-size:16px}
+ol,ul{list-style:none;margin:0;padding:0}
+#rank button{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:none;text-align:start;padding:7px 12px;margin-bottom:4px;isolation:isolate}
+#rank i{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:8px;z-index:-1}
+#rank b{font-size:20px;font-family:system-ui,sans-serif}#rank small{display:block;color:var(--ink);font-size:13px;line-height:1.2}
+#rank [aria-current=true]{font-weight:600;outline:2px solid var(--edge);border-radius:8px}
+#sp{columns:2 300px;column-gap:32px}#sp li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+#sp em{display:block;color:var(--mut);font-size:14px;line-height:1.25}#sp time{color:var(--mut);font-size:14px;white-space:nowrap}
+.b{border:1px solid var(--edge);background:none;border-radius:12px;padding:8px 18px;font-weight:600}.b.p{background:var(--blue);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#data{border-top:1px solid var(--line);padding-top:22px}#data p{max-width:66ch;margin:14px 0 0}#data label{display:block;font-weight:600;margin-bottom:6px}#msg{font-weight:600}#msg:empty{display:none}
+</style>
+<main class="w">
+<section id="rs" hidden><h2 id="rh"></h2><input class="find" id="q" type="search" placeholder="Søk etter sted" aria-label="Søk etter sted"><ol id="rank"></ol><button class="b" id="more"></button></section>
+<section id="ss" hidden><h2 id="sh"></h2><ul id="sp"></ul></section>
+<section id="data"><h2>Observatør</h2>
+<form id="f"><label for="who">Navnet ditt, slik det står i Artsobservasjoner</label><input class="find" id="who" autocomplete="name" placeholder="Fornavn Etternavn"><div class="row"><button class="b p" id="go">Vis artene mine</button><button class="b" type="button" id="demo">Se eksempel</button><button class="b" type="button" id="forget" hidden>Slett fra denne enheten</button></div></form>
+<p id="msg" role="status"></p>
+<p>Navnet må skrives nøyaktig likt, også store og små bokstaver. Har flere samme navn, telles funnene deres sammen. Navnet og funnene lagres bare i nettleseren din. Selve navnet sendes til GBIF når funnene hentes.</p>
+<p>Data: <a href="https://www.gbif.org/dataset/b124e1e0-4755-430f-9eab-894f25a9b59c">Artsobservasjoner hos GBIF</a>, Artsdatabanken og GBIF Norge, CC BY 4.0. Nye funn kan bruke en uke eller mer på å komme med. Bare fuglefunn bestemt til art telles, og underarter regnes som arten.</p></section>
+</main>
+<script>
+/* Artsoversikt: frittstående nettapp uten server. Henter rett fra GBIFs åpne API.
+   Lagres lokalt i IndexedDB: "meta" = {name, checked, years:{"2026":antallFunn}}, "y2026" = rader for året. */
+{
+const NO=Object.fromEntries(`Cygnus olor=knoppsvane|Cygnus cygnus=sangsvane|Cygnus columbianus=dvergsvane|Anser anser=grågås|Anser fabalis=taigasædgås|Anser serrirostris=tundrasædgås|Anser brachyrhynchus=kortnebbgås|Anser albifrons=tundragås|Anser erythropus=dverggås|Branta canadensis=kanadagås|Branta leucopsis=hvitkinngås|Branta bernicla=ringgås|Alopochen aegyptiaca=niland|Tadorna tadorna=gravand|Aix galericulata=mandarinand|Anas platyrhynchos=stokkand|Anas crecca=krikkand|Anas acuta=stjertand|Mareca penelope=brunnakke|Mareca strepera=snadderand|Spatula clypeata=skjeand|Spatula querquedula=knekkand|Aythya ferina=taffeland|Aythya fuligula=toppand|Aythya marila=bergand|Somateria mollissima=ærfugl|Somateria spectabilis=praktærfugl|Polysticta stelleri=stellerand|Clangula hyemalis=havelle|Melanitta nigra=svartand|Melanitta fusca=sjøorre|Melanitta perspicillata=brilleand|Bucephala clangula=kvinand|Mergellus albellus=lappfiskand|Mergus serrator=siland|Mergus merganser=laksand|Tetrastes bonasia=jerpe|Bonasa bonasia=jerpe|Lagopus lagopus=lirype|Lagopus muta=fjellrype|Lyrurus tetrix=orrfugl|Tetrao tetrix=orrfugl|Tetrao urogallus=storfugl|Perdix perdix=rapphøne|Coturnix coturnix=vaktel|Phasianus colchicus=fasan|Gavia stellata=smålom|Gavia arctica=storlom|Gavia immer=islom|Gavia adamsii=gulnebblom|Tachybaptus ruficollis=dvergdykker|Podiceps cristatus=toppdykker|Podiceps grisegena=gråstrupedykker|Podiceps auritus=horndykker|Podiceps nigricollis=svarthalsdykker|Fulmarus glacialis=havhest|Ardenna grisea=grålire|Puffinus puffinus=havlire|Hydrobates pelagicus=havsvale|Hydrobates leucorhous=stormsvale|Morus bassanus=havsule|Phalacrocorax carbo=storskarv|Gulosus aristotelis=toppskarv|Phalacrocorax aristotelis=toppskarv|Botaurus stellaris=rørdrum|Egretta garzetta=silkehegre|Ardea alba=egretthegre|Ardea cinerea=gråhegre|Ciconia ciconia=stork|Platalea leucorodia=skjestork|Pernis apivorus=vepsevåk|Milvus milvus=glente|Milvus migrans=svartglente|Haliaeetus albicilla=havørn|Circus aeruginosus=sivhauk|Circus cyaneus=myrhauk|Circus macrourus=steppehauk|Circus pygargus=enghauk|Accipiter gentilis=hønsehauk|Astur gentilis=hønsehauk|Accipiter nisus=spurvehauk|Buteo buteo=musvåk|Buteo lagopus=fjellvåk|Aquila chrysaetos=kongeørn|Pandion haliaetus=fiskeørn|Falco tinnunculus=tårnfalk|Falco vespertinus=aftenfalk|Falco columbarius=dvergfalk|Falco subbuteo=lerkefalk|Falco rusticolus=jaktfalk|Falco peregrinus=vandrefalk|Rallus aquaticus=vannrikse|Porzana porzana=myrrikse|Crex crex=åkerrikse|Gallinula chloropus=sivhøne|Fulica atra=sothøne|Grus grus=trane|Haematopus ostralegus=tjeld|Recurvirostra avosetta=avosett|Charadrius dubius=dverglo|Charadrius hiaticula=sandlo|Charadrius morinellus=boltit|Eudromias morinellus=boltit|Pluvialis apricaria=heilo|Pluvialis squatarola=tundralo|Vanellus vanellus=vipe|Calidris canutus=polarsnipe|Calidris alba=sandløper|Calidris minuta=dvergsnipe|Calidris temminckii=temmincksnipe|Calidris melanotos=alaskasnipe|Calidris ferruginea=tundrasnipe|Calidris maritima=fjæreplytt|Calidris alpina=myrsnipe|Calidris falcinellus=fjellmyrløper|Calidris pugnax=brushane|Lymnocryptes minimus=kvartbekkasin|Gallinago gallinago=enkeltbekkasin|Gallinago media=dobbeltbekkasin|Scolopax rusticola=rugde|Limosa limosa=svarthalespove|Limosa lapponica=lappspove|Numenius phaeopus=småspove|Numenius arquata=storspove|Tringa erythropus=sotsnipe|Tringa totanus=rødstilk|Tringa nebularia=gluttsnipe|Tringa ochropus=skogsnipe|Tringa glareola=grønnstilk|Actitis hypoleucos=strandsnipe|Arenaria interpres=steinvender|Phalaropus lobatus=svømmesnipe|Phalaropus fulicarius=polarsvømmesnipe|Stercorarius pomarinus=polarjo|Stercorarius parasiticus=tyvjo|Stercorarius longicaudus=fjelljo|Stercorarius skua=storjo|Hydrocoloeus minutus=dvergmåke|Chroicocephalus ridibundus=hettemåke|Larus canus=fiskemåke|Larus fuscus=sildemåke|Larus argentatus=gråmåke|Larus glaucoides=grønlandsmåke|Larus hyperboreus=polarmåke|Larus marinus=svartbak|Rissa tridactyla=krykkje|Pagophila eburnea=ismåke|Thalasseus sandvicensis=splitterne|Sterna hirundo=makrellterne|Sterna paradisaea=rødnebbterne|Chlidonias niger=svartterne|Uria aalge=lomvi|Uria lomvia=polarlomvi|Alca torda=alke|Cepphus grylle=teist|Alle alle=alkekonge|Fratercula arctica=lunde|Columba livia=bydue|Columba oenas=skogdue|Columba palumbus=ringdue|Streptopelia decaocto=tyrkerdue|Streptopelia turtur=turteldue|Cuculus canorus=gjøk|Bubo bubo=hubro|Bubo scandiacus=snøugle|Surnia ulula=haukugle|Glaucidium passerinum=spurveugle|Strix aluco=kattugle|Strix uralensis=slagugle|Strix nebulosa=lappugle|Asio otus=hornugle|Asio flammeus=jordugle|Aegolius funereus=perleugle|Caprimulgus europaeus=nattravn|Apus apus=tårnseiler|Alcedo atthis=isfugl|Merops apiaster=bieter|Upupa epops=hærfugl|Jynx torquilla=vendehals|Picus canus=gråspett|Picus viridis=grønnspett|Dryocopus martius=svartspett|Dendrocopos major=flaggspett|Dendrocopos leucotos=hvitryggspett|Dryobates minor=dvergspett|Picoides tridactylus=tretåspett|Lullula arborea=trelerke|Alauda arvensis=sanglerke|Eremophila alpestris=fjellerke|Riparia riparia=sandsvale|Hirundo rustica=låvesvale|Delichon urbicum=taksvale|Anthus trivialis=trepiplerke|Anthus pratensis=heipiplerke|Anthus cervinus=lappiplerke|Anthus petrosus=skjærpiplerke|Motacilla flava=gulerle|Motacilla cinerea=vintererle|Motacilla alba=linerle|Bombycilla garrulus=sidensvans|Cinclus cinclus=fossekall|Troglodytes troglodytes=gjerdesmett|Prunella modularis=jernspurv|Erithacus rubecula=rødstrupe|Luscinia luscinia=nattergal|Luscinia svecica=blåstrupe|Phoenicurus ochruros=svartrødstjert|Phoenicurus phoenicurus=rødstjert|Saxicola rubetra=buskskvett|Saxicola rubicola=svartstrupe|Oenanthe oenanthe=steinskvett|Turdus torquatus=ringtrost|Turdus merula=svarttrost|Turdus pilaris=gråtrost|Turdus philomelos=måltrost|Turdus iliacus=rødvingetrost|Turdus viscivorus=duetrost|Locustella naevia=gresshoppesanger|Acrocephalus schoenobaenus=sivsanger|Acrocephalus palustris=myrsanger|Acrocephalus scirpaceus=rørsanger|Hippolais icterina=gulsanger|Curruca nisoria=hauksanger|Curruca curruca=møller|Curruca communis=tornsanger|Sylvia curruca=møller|Sylvia communis=tornsanger|Sylvia borin=hagesanger|Sylvia atricapilla=munk|Phylloscopus borealis=lappsanger|Phylloscopus inornatus=gulbrynsanger|Phylloscopus sibilatrix=bøksanger|Phylloscopus collybita=gransanger|Phylloscopus trochilus=løvsanger|Regulus regulus=fuglekonge|Regulus ignicapilla=rødtoppfuglekonge|Muscicapa striata=gråfluesnapper|Ficedula parva=dvergfluesnapper|Ficedula hypoleuca=svarthvit fluesnapper|Panurus biarmicus=skjeggmeis|Aegithalos caudatus=stjertmeis|Poecile palustris=løvmeis|Poecile montanus=granmeis|Poecile cinctus=lappmeis|Lophophanes cristatus=toppmeis|Periparus ater=svartmeis|Cyanistes caeruleus=blåmeis|Parus major=kjøttmeis|Sitta europaea=spettmeis|Certhia familiaris=trekryper|Oriolus oriolus=pirol|Lanius collurio=tornskate|Lanius excubitor=varsler|Garrulus glandarius=nøtteskrike|Perisoreus infaustus=lavskrike|Pica pica=skjære|Nucifraga caryocatactes=nøttekråke|Coloeus monedula=kaie|Corvus monedula=kaie|Corvus frugilegus=kornkråke|Corvus cornix=kråke|Corvus corone=svartkråke|Corvus corax=ravn|Sturnus vulgaris=stær|Pastor roseus=rosenstær|Passer domesticus=gråspurv|Passer montanus=pilfink|Fringilla coelebs=bokfink|Fringilla montifringilla=bjørkefink|Chloris chloris=grønnfink|Carduelis carduelis=stillits|Spinus spinus=grønnsisik|Linaria cannabina=tornirisk|Linaria flavirostris=bergirisk|Acanthis flammea=gråsisik|Loxia leucoptera=båndkorsnebb|Loxia curvirostra=grankorsnebb|Loxia pytyopsittacus=furukorsnebb|Carpodacus erythrinus=rosenfink|Pinicola enucleator=konglebit|Pyrrhula pyrrhula=dompap|Coccothraustes coccothraustes=kjernebiter|Calcarius lapponicus=lappspurv|Plectrophenax nivalis=snøspurv|Emberiza citrinella=gulspurv|Emberiza hortulana=hortulan|Emberiza rustica=vierspurv|Emberiza pusilla=dvergspurv|Emberiza schoeniclus=sivspurv|Schoeniclus schoeniclus=sivspurv|Oenanthe hispanica=middelhavssteinskvett|Anthus richardi=tartarpiplerke|Anser indicus=stripegås|Ardea purpurea=purpurhegre|Saxicola maurus=asiasvartstrupe|Ixobrychus minutus=dvergrørdrum`.split('|').map(x=>x.split('=')));
+delete NO['Alopochen aegyptiaca'];
+/* nyere slektsnavn som GBIF ennå ikke kjenner igjen */
+const SYN={'Astur gentilis':'Accipiter gentilis','Botaurus minutus':'Ixobrychus minutus','Thinornis dubius':'Charadrius dubius'};
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const cap=s=>s&&s[0].toUpperCase()+s.slice(1),cmp=new Intl.Collator('nb').compare,NOW=new Date().getFullYear();
+const LV={f:['fylke','Fylker'],k:['kommune','Kommuner'],l:['lokalitet','Lokaliteter']};
+const dato=d=>d?new Date(d+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short'}):'';
+const API='https://api.gbif.org/v1/',SET={datasetKey:'b124e1e0-4755-430f-9eab-894f25a9b59c',classKey:212};
+let meta=null,cache={},demo=false,kept=null,all=false,ticket=0,busy=false,gen=0;
+let S={y:String(NOW),l:'t',sel:{}};
+
+/* --- lokal lagring, med minnet som reserve --- */
+const box=new Promise(ok=>{try{const q=indexedDB.open('artsoversikt',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}});
+const kv=async(m,f)=>{const d=await box;if(!d)return;return new Promise(ok=>{try{const q=f(d.transaction('kv',m).objectStore('kv'));q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()}catch{ok()}})};
+const load=k=>kv('readonly',s=>s.get(k)),store=(k,v)=>kv('readwrite',s=>s.put(v,k)),wipe=()=>kv('readwrite',s=>s.clear());
+
+/* --- GBIF --- */
+async function api(path,q={}){
+  const u=API+path+'?'+new URLSearchParams(q);
+  for(let i=0;;i++){try{const r=await fetch(u);if(r.ok)return r.json();if(r.status<500&&r.status!==429||i>2)throw Object.assign(Error('HTTP '+r.status),{stop:1})}catch(e){if(e.stop||i>2||window.claude)throw e}await new Promise(k=>setTimeout(k,700*2**i))}
+}
+const search=q=>api('occurrence/search',{...SET,...q});
+async function pool(list,n,f){const out=[];let i=0;await Promise.all(Array.from({length:Math.min(n,list.length)},async()=>{while(i<list.length){const k=i++;out[k]=await f(list[k],k)}}));return out}
+const binom=v=>{const w=String(v||'').trim().split(/\s+/);if(w.length<2||w.some(x=>/^[x×]$/i.test(x))||!/^[A-Za-z]+$/.test(w[0])||!/^[a-z-]{3,}$/.test(w[1]))return null;const s=cap(w[0].toLowerCase())+' '+w[1];return SYN[s]||s};
+const yearsOf=async name=>Object.fromEntries((await search({recordedBy:name,limit:0,facet:'year',facetLimit:300})).facets?.[0]?.counts.map(c=>[c.name,c.count])||[]);
+async function quick(y){const q={recordedBy:meta.name,limit:0,facet:'verbatimScientificName',facetLimit:2000};if(y!=='alle')q.year=y;const c=(await search(q)).facets?.[0]?.counts||[];return new Set(c.map(x=>binom(x.name)).filter(Boolean)).size}
+async function fetchYear(y,name,tick){
+  const first=await search({recordedBy:name,year:y,limit:300,offset:0}),off=[];for(let o=300;o<first.count;o+=300)off.push(o);
+  let done=1;tick?.(done/(off.length+1));
+  const more=await pool(off,4,async o=>{const j=await search({recordedBy:name,year:y,limit:300,offset:o});tick?.(++done/(off.length+1));return j.results}),m=new Map,names={};
+  for(const o of [first.results,...more].flat()){
+    if(/ABSENT|NOT_DETECTED/.test(o.occurrenceStatus||''))continue;
+    let s=o.species;if(!s)s=binom((await api('occurrence/'+o.key+'/verbatim'))['http://rs.tdwg.org/dwc/terms/scientificName']);else if(!NO[s])names[s]=o.speciesKey;
+    if(!s)continue;s=SYN[s]||s;
+    let l=(o.locality||'').replace(/\s+/g,' ').trim();const p=l.split(', ');let k=o.municipality||(p.length>2?p.at(-2):'');if(p.length>2&&/^[A-ZÆØÅ][a-zæøå]{1,2}$/.test(p.at(-1)))l=p.slice(0,-2).join(', ');
+    const f=o.county||o.stateProvince||'',d=(o.eventDate||'').slice(0,10),id=[s,f,k,l].join('\t'),e=m.get(id);
+    if(!e)m.set(id,{s,n:NO[s]||'',f,k,l,c:1,d:d.length===10?d:''});else{e.c++;if(d.length===10&&(!e.d||d<e.d))e.d=d}
+  }
+  await pool(Object.entries(names).filter(x=>x[1]),6,async([s,key])=>{try{const v=(await api('species/'+key+'/vernacularNames',{limit:300})).results.find(x=>/^(nob|nor)$/.test(x.language));if(v)for(const e of m.values())if(e.s===s)e.n=v.vernacularName.toLowerCase()}catch{}});
+  return[...m.values()];
+}
+const flight={};
+async function year(y,tick){
+  if(cache[y])return cache[y];const g=gen,name=meta.name,hit=await load('y'+y);
+  if(g!==gen)throw Error('avbrutt');
+  if(hit&&hit.name===name&&hit.count===meta.years[y])return cache[y]=hit.rows;
+  return flight[y+name]??=(async()=>{try{const count=meta.years[y],rs=await fetchYear(y,name,tick);if(g===gen){cache[y]=rs;store('y'+y,{name,count,rows:rs})}return rs}finally{delete flight[y+name]}})();
+}
+async function rows(y,tick){
+  if(cache[y])return cache[y];
+  if(y!=='alle')return meta.years[y]?year(y,p=>tick(Math.round(p*100))):[];
+  const ys=Object.keys(meta.years),tot=ys.reduce((a,k)=>a+meta.years[k],0)||1,g=gen;let d=0;const out=[];
+  for(const k of ys){out.push(...await year(k,p=>tick(Math.round((d+p*meta.years[k])/tot*100))));d+=meta.years[k];tick(Math.round(d/tot*100))}
+  if(g===gen)cache.alle=out;return out;
+}
+const key=r=>S.l==='t'?'':S.l==='f'?r.f:S.l==='k'?r.k+'\t'+r.f:r.l+'\t'+r.k;
+function species(rs){const m=new Map;for(const r of rs){const o=m.get(r.s);if(!o)m.set(r.s,{...r});else{o.c+=r.c;if(r.d&&(!o.d||r.d<o.d))o.d=r.d}}return[...m.values()].sort((a,b)=>cmp(a.n||a.s,b.n||b.s))}
+
+function chrome(){
+  const ys=[...new Set([String(NOW),...Object.keys(meta?.years||{}),...(S.y==='alle'?[]:[S.y])])].sort().reverse();
+  $('year').replaceChildren(...['alle',...ys].map(y=>{const o=el('option',y==='alle'?'Alle år':y);o.value=y;return o}));$('year').value=S.y;
+  const i=ys.indexOf(S.y);$('prev').disabled=i<0||i>=ys.length-1;$('next').disabled=i<=0;
+  $('prev').onclick=()=>{S.y=ys[i+1];draw()};$('next').onclick=()=>{S.y=ys[i-1];draw()};
+  for(const b of $('lv').children)b.setAttribute('aria-pressed',b.dataset.l===S.l);
+  $('demo').textContent=demo?'Avslutt eksempelet':'Se eksempel';$('forget').hidden=!meta||demo;$('go').hidden=$('who').disabled=demo;
+  $('ref').hidden=!meta||demo;$('ref').disabled=busy;$('ref').classList.toggle('on',busy);$('ref').lastChild.textContent=busy?'Oppdaterer …':'Oppdater';
+  $('rs2').textContent=!demo&&meta?.checked?meta.name+', sjekket '+new Date(meta.checked).toLocaleString('nb-NO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+}
+async function draw(){
+  chrome();const my=++ticket,yt=S.y==='alle'?'alle år':S.y;
+  if(!meta){$('num').textContent='–';$('lab').textContent='Skriv navnet ditt for å starte';$('sub').textContent='';$('rs').hidden=$('ss').hidden=true;return}
+  let rs=cache[S.y];
+  if(!rs){$('rs').hidden=$('ss').hidden=true;$('num').textContent='…';$('lab').textContent='Henter '+yt;$('sub').textContent='';
+    if(S.l==='t'&&!demo)quick(S.y).then(n=>{if(my===ticket&&!cache[S.y]){$('num').textContent=n;$('lab').textContent=(n===1?'fugleart':'fuglearter')+(S.y==='alle'?', alle år':' i '+S.y)}}).catch(()=>{});
+    try{rs=await rows(S.y,p=>{if(my===ticket)$('sub').textContent='Henter steder og artsliste … '+p+' %'})}
+    catch(e){if(my!==ticket)return;$('num').textContent='–';$('lab').textContent='Får ikke kontakt med GBIF';$('sub').textContent=window.claude?'Forhåndsvisningen i Claude kan ikke hente data. Bruk «Se eksempel», eller åpne appen utenfor Claude.':'Sjekk nettet og prøv igjen.';return}}
+  if(my!==ticket)return;
+  let name='',cur=rs;
+  $('rs').hidden=S.l==='t'||!rs.length;
+  if(S.l!=='t'){
+    const g=new Map;for(const r of rs){const k=key(r);if(!k.split('\t')[0])continue;let o=g.get(k);if(!o)g.set(k,o=new Set);o.add(r.s)}
+    const R=[...g].map(([k,s])=>({k,n:s.size,a:k.split('\t')})).sort((a,b)=>b.n-a.n||cmp(a.k,b.k));
+    let sel=S.sel[S.l];if(!g.has(sel))sel=R[0]?.k;
+    cur=sel?rs.filter(r=>key(r)===sel):[];name=sel?sel.split('\t')[0]:'';
+    $('rh').textContent=`${LV[S.l][1]} (${R.length})`;
+    $('q').hidden=R.length<9;const q=$('q').hidden?'':$('q').value.trim().toLowerCase(),F=R.filter(r=>r.k.toLowerCase().includes(q)),V=all?F.slice(0,300):F.slice(0,8);
+    $('rank').replaceChildren(...V.map(r=>{const li=el('li'),b=el('button'),i=el('i'),t=el('span',r.a[0]);i.style.width=r.n/R[0].n*100+'%';if(r.a[1])t.append(el('small',r.a[1]));b.append(i,t,el('b',r.n));b.setAttribute('aria-current',r.k===sel);b.onclick=()=>{S.sel[S.l]=r.k;draw();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};li.append(b);return li}));
+    $('more').hidden=F.length<=8;$('more').textContent=all?'Vis færre':F.length>300?'Vis de 300 første':`Vis alle ${F.length}`;
+  }
+  const sp=species(cur),n=sp.length;
+  $('num').textContent=n;
+  $('lab').textContent=(n===1?'fugleart':'fuglearter')+(name?' i '+name:'')+(S.y==='alle'?', alle år':' i '+S.y).replace(/^ i/,name?',':' i');
+  $('sub').textContent=(demo?'Eksempeldata. ':'')+(n?`${cur.reduce((a,r)=>a+r.c,0).toLocaleString('nb-NO')} funn`:'Ingen registrerte funn.');
+  $('ss').hidden=!n;$('sh').textContent=name?'Arter i '+name:'Arter';
+  $('sp').replaceChildren(...sp.map(r=>{const li=el('li'),t=el('span',cap(r.n)||r.s);if(r.n)t.append(el('em',r.s));const d=el('time',S.y==='alle'&&r.d?r.d.slice(0,4):dato(r.d));d.title='Første funn';li.append(t,d);return li}));
+}
+
+const say=t=>$('msg').textContent=t;
+/* Oppdatering: sammenlikner antall funn per år og henter bare år som er endret. Med full=true hentes det viste året uansett. */
+async function refresh(full){
+  if(busy||demo||!meta)return;busy=true;chrome();const g=gen;
+  try{const ys=await yearsOf(meta.name);if(g!==gen)return;
+    if(!Object.keys(ys).length)throw Error('tomt');
+    let ch=false;for(const y of new Set([...Object.keys(ys),...Object.keys(meta.years)]))if(ys[y]!==meta.years[y]||full&&(y===S.y)){delete cache[y];await kv('readwrite',s=>s.delete('y'+y));ch=true}
+    if(ch)delete cache.alle;meta={...meta,years:ys,checked:Date.now()};await store('meta',meta);say('');
+  }catch{if(g===gen)say('Kunne ikke oppdatere nå. Tallene som vises, er de sist lagrede.')}
+  finally{busy=false;if(g===gen)draw();else chrome()}
+}
+$('ref').onclick=()=>refresh(true);
+$('f').onsubmit=async e=>{e.preventDefault();const name=$('who').value.trim().replace(/\s+/g,' ');if(!name||busy)return;busy=true;say('Leter etter funn …');$('go').disabled=true;
+  try{const ys=await yearsOf(name);if(!Object.keys(ys).length)say(`Fant ingen fuglefunn på «${name}». Sjekk at navnet er skrevet nøyaktig som i Artsobservasjoner.`);
+    else{gen++;await wipe();cache={};meta={name,years:ys,checked:Date.now()};await store('meta',meta);S={y:String(NOW),l:'t',sel:{}};say('');busy=false;draw();scrollTo(0,0)}}
+  catch{say(window.claude?'Forhåndsvisningen i Claude kan ikke hente data. Bruk «Se eksempel», eller åpne appen utenfor Claude.':'Får ikke kontakt med GBIF. Sjekk nettet og prøv igjen.')}
+  finally{busy=false;$('go').disabled=false;chrome()}};
+$('forget').onclick=async()=>{gen++;await wipe();meta=null;cache={};$('who').value='';S={y:String(NOW),l:'t',sel:{}};draw();say('Navn og funn er slettet fra denne enheten.')};
+$('demo').onclick=()=>{gen++;if(demo){demo=false;({meta,cache}=kept)}else{kept={meta,cache};demo=true;cache={};meta={name:'',years:{}};
+  let x=7;const rnd=()=>(x=x*16807%2147483647)/2147483647,A=[['Rogaland','Klepp','Orrevatnet',.6],['Rogaland','Klepp','Revtangen',.5],['Rogaland','Stavanger','Mosvatnet',.35],['Agder','Farsund','Lista fyr',.5],['Agder','Kristiansand','Ravnedalen',.2],['Finnmark','Vadsø','Vadsøya',.25]],K=Object.keys(NO);cache.alle=[];
+  for(let y=NOW-2;y<=NOW;y++){meta.years[y]=1;cache[y]=[];for(const s of K){const p=.15+rnd()*.8;for(const[f,k,l,w]of A)if(rnd()<w*p)cache[y].push({s,n:NO[s],f,k,l,c:1+Math.floor(rnd()*9),d:`${y}-${String(1+Math.floor(rnd()*11)).padStart(2,'0')}-${String(1+Math.floor(rnd()*28)).padStart(2,'0')}`})}cache.alle.push(...cache[y])}}
+  S={y:String(NOW),l:'t',sel:{}};say('');draw();scrollTo(0,0)};
+$('year').onchange=e=>{S.y=e.target.value;draw()};
+$('lv').onclick=e=>{const l=e.target.dataset.l;if(l){S.l=l;all=false;$('q').value='';draw()}};
+$('q').oninput=()=>draw();$('more').onclick=()=>{all=!all;draw()};
+/* Oppstart: vis lagrede tall straks, og se etter nye funn hvis det er over en time siden sist. */
+(async()=>{const m=await load('meta');if(m&&!meta&&!demo){meta=m;$('who').value=m.name}draw();if(meta&&!demo&&Date.now()-meta.checked>36e5)refresh(false)})();
+if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
