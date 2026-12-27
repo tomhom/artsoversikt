@@ -4,7 +4,8 @@ Nettapp som viser hvor mange fuglearter en observatør har registrert i Artsobse
 
 ## Slik virker den
 - Ingen server, konto eller nøkkel. `index.html` henter rett fra GBIFs åpne API (`api.gbif.org`), datasett `b124e1e0-4755-430f-9eab-894f25a9b59c`, klasse Aves.
-- Brukeren skriver navnet sitt nøyaktig som i Artsobservasjoner. Navn og funn lagres bare i nettleseren (IndexedDB).
+- Brukeren skriver navnet sitt nøyaktig som i Artsobservasjoner. Navn, sted og funn lagres på enheten (IndexedDB, med navn og sted også i localStorage). På iPhone og iPad ligger navn og sted i tillegg i en informasjonskapsel, slik at de følger med til Hjem-skjermen (iOS 17.2 eller nyere).
+- GBIF har ingen ID for observatører. Brukeren ser derfor hvor navnet har funn, og må oppgi sted hvis flere heter det samme. Da telles bare funn på de stedene.
 - Ved oppstart sjekkes det for nye funn hvis det er over en time siden sist. Bare år med endret antall hentes på nytt.
 
 ## Legge den ut
@@ -16,7 +17,7 @@ Ved ny versjon: øk tallet i `V` øverst i `sw.js`.
 
 ## Begrensninger
 - GBIF ligger etter Artsobservasjoner, ofte en uke eller mer.
-- Personer med samme navn kan ikke skilles.
+- Personer med samme navn som registrerer på samme sted, kan ikke skilles.
 - Første henting er på omtrent 5 MB per 1000 funn.
 
 ## Lisens på data

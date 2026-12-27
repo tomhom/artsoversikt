@@ -26,17 +26,17 @@ header{background:var(--blue);color:var(--on);overflow:hidden}
 .lv{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,auto);background:#0003;border-radius:14px;padding:4px;margin-top:10px}
 .lv button{border:0;background:none;border-radius:10px;padding:0 4px;font-size:15px;font-weight:600}
 .lv [aria-pressed=true]{background:#fff;color:#154a89}
-.hero{position:relative;padding-top:14px;padding-bottom:30px}
-#num{display:block;pointer-events:none;font-size:clamp(150px,46vw,290px);font-weight:700;line-height:.86;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-#lab{font-size:22px;line-height:1.2;margin:14px 0 0;max-width:62%;font-weight:600}#sub{margin:4px 0 0;max-width:62%;font-size:15px}
-.bird{position:absolute;right:0;bottom:0;width:min(42%,215px);height:auto}
-#ref{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;background:none;border-radius:99px;padding:0 18px;margin-top:14px;font-weight:600;position:relative;z-index:1}#ref:disabled{opacity:.75;cursor:default}#ref svg{width:18px;height:18px}#ref.on svg{animation:s 1.2s linear infinite}@keyframes s{to{transform:rotate(1turn)}}#rs2{margin:8px 0 0;max-width:56%;font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) min(40%,215px);column-gap:12px;row-gap:14px;padding-top:14px;padding-bottom:0}.hero>div{padding-bottom:26px}
+#num{display:block;pointer-events:none;grid-column:1/-1;white-space:nowrap;font-size:min(46vw,290px);font-weight:700;line-height:.86;letter-spacing:-.04em;font-variant-numeric:tabular-nums}#num.x4{font-size:min(35vw,290px)}#num.x5{font-size:min(28vw,250px)}
+#lab{font-size:22px;line-height:1.2;margin:0;font-weight:600}#sub{margin:4px 0 0;font-size:15px}
+.bird{align-self:end;justify-self:end;width:100%;height:auto;display:block;margin-right:-18px}
+#ref{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;background:none;border-radius:99px;padding:0 18px;margin-top:14px;font-weight:600;position:relative;z-index:1}#edit2{border:0;background:none;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:0 8px;margin-top:14px;position:relative;z-index:1}main.ed #rs,main.ed #ss{display:none}#ref:disabled{opacity:.75;cursor:default}#ref svg{width:18px;height:18px}#ref.on svg{animation:s 1.2s linear infinite}@keyframes s{to{transform:rotate(1turn)}}#rs2{margin:8px 0 0;font-size:14px}
 </style>
 <header><div class="w top"><h1>Artsoversikt</h1>
 <div class="yr"><button id="prev" aria-label="Forrige år">‹</button><select id="year" aria-label="År"></select><button id="next" aria-label="Neste år">›</button></div></div>
 <div class="w"><div class="lv" id="lv" role="group" aria-label="Område"><button data-l="t">Totalt</button><button data-l="f">Fylke</button><button data-l="k">Kommune</button><button data-l="l">Lokalitet</button></div></div>
-<div class="w hero"><output id="num">–</output><p id="lab">Henter data …</p><p id="sub"></p>
-<button id="ref" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><span>Oppdater</span></button><p id="rs2" role="status"></p>
+<div class="w hero"><output id="num">–</output><div><p id="lab">Henter data …</p><p id="sub"></p>
+<button id="ref" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><span>Oppdater</span></button> <button id="edit2" hidden>Endre navn</button><p id="rs2" role="status"></p></div>
 <svg class="bird" viewBox="0 0 240 270" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M70 38C82 20 112 19 122 42C134 64 161 90 163 130C163 160 148 182 126 189C100 193 80 172 76 142C73 114 85 98 77 84C66 78 60 68 60 56C61 48 65 42 70 38Z" fill="#fdfcf7"/>
 <path d="M62 52C68 24 112 16 123 43C136 66 162 92 164 132C146 122 122 102 108 72C96 60 78 52 62 52Z" fill="#aebccb"/>
@@ -64,15 +64,23 @@ ol,ul{list-style:none;margin:0;padding:0}
 #sp em{display:block;color:var(--mut);font-size:14px;line-height:1.25}#sp time{color:var(--mut);font-size:14px;white-space:nowrap}
 .b{border:1px solid var(--edge);background:none;border-radius:12px;padding:8px 18px;font-weight:600}.b.p{background:var(--blue);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-#data{border-top:1px solid var(--line);padding-top:22px}#data p{max-width:66ch;margin:14px 0 0}#data label{display:block;font-weight:600;margin-bottom:6px}#msg{font-weight:600}#msg:empty{display:none}
+#data{border-top:1px solid var(--line);padding-top:22px}#data p{max-width:66ch;margin:14px 0 0}#data label{display:block;font-weight:600;margin-bottom:6px}#msg{font-weight:600}#msg:empty{display:none}#st{background:var(--bar);border-radius:14px;padding:16px}#st h3{font-size:19px;line-height:1.25;margin:0 0 8px;outline:0}#sl li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}#pf{margin-top:16px}#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#chips button{border:0;border-radius:99px;background:var(--blue);color:#fff;padding:0 16px;font-weight:600}#st .b:not(.p){background:var(--bg)}.b:disabled{opacity:.5;cursor:default}
 </style>
 <main class="w">
 <section id="rs" hidden><h2 id="rh"></h2><input class="find" id="q" type="search" placeholder="Søk etter sted" aria-label="Søk etter sted"><ol id="rank"></ol><button class="b" id="more"></button></section>
 <section id="ss" hidden><h2 id="sh"></h2><ul id="sp"></ul></section>
-<section id="data"><h2>Observatør</h2>
-<form id="f"><label for="who">Navnet ditt, slik det står i Artsobservasjoner</label><input class="find" id="who" autocomplete="name" placeholder="Fornavn Etternavn"><div class="row"><button class="b p" id="go">Vis artene mine</button><button class="b" type="button" id="demo">Se eksempel</button><button class="b" type="button" id="forget" hidden>Slett fra denne enheten</button></div></form>
+<section id="data"><h2 id="dh">Observatør</h2>
+<div id="me" hidden><p id="mt"></p><div class="row"><button class="b" id="edit">Endre navn eller sted</button><button class="b" id="forget">Slett fra denne enheten</button></div></div>
+<form id="f"><label for="who">Navnet ditt, slik det står i Artsobservasjoner</label><input class="find" id="who" autocomplete="name" placeholder="Fornavn Etternavn"><div class="row"><button class="b p" id="go">Neste</button><button class="b" type="button" id="stop" hidden>Avbryt</button></div></form>
+<div id="st" hidden><h3 id="s1" tabindex="-1"></h3><ul id="sl"></ul>
+<div id="ask" class="row"><button class="b p" id="mine">Ja, alle er mine</button><button class="b" id="many">Nei, flere heter det samme</button></div>
+<form id="pf" hidden><label for="pl">Stedsnavn der du registrerer fugler</label><input class="find" id="pl" list="pd" autocomplete="off" placeholder="Kommune, fylke eller lokalitet"><datalist id="pd"></datalist><button class="b" id="add">Legg til sted</button>
+<ul id="chips" aria-label="Valgte steder"></ul><p>Bare funn på stedene du legger til, blir talt. Legg til alle stedene dine, også feriesteder.</p>
+<div class="row"><button class="b p" type="button" id="done" disabled>Vis artene mine</button></div></form>
+<div class="row"><button class="b" type="button" id="back">Tilbake</button></div></div>
 <p id="msg" role="status"></p>
-<p>Navnet må skrives nøyaktig likt, også store og små bokstaver. Har flere samme navn, telles funnene deres sammen. Navnet og funnene lagres bare i nettleseren din. Selve navnet sendes til GBIF når funnene hentes.</p>
+<div class="row"><button class="b" type="button" id="demo">Se eksempel</button></div>
+<p>Navnet må skrives nøyaktig likt, også store og små bokstaver. Navn, sted og funn lagres på enheten din, så du slipper å skrive dem inn hver gang. Navnet sendes til GBIF når funnene hentes. På iPhone og iPad ligger navn og sted også i en informasjonskapsel, slik at de følger med når du legger appen på Hjem-skjermen.</p>
 <p>Data: <a href="https://www.gbif.org/dataset/b124e1e0-4755-430f-9eab-894f25a9b59c">Artsobservasjoner hos GBIF</a>, Artsdatabanken og GBIF Norge, CC BY 4.0. Nye funn kan bruke en uke eller mer på å komme med. Bare fuglefunn bestemt til art telles, og underarter regnes som arten.</p></section>
 </main>
 <script>
@@ -88,7 +96,7 @@ const cap=s=>s&&s[0].toUpperCase()+s.slice(1),cmp=new Intl.Collator('nb').compar
 const LV={f:['fylke','Fylker'],k:['kommune','Kommuner'],l:['lokalitet','Lokaliteter']};
 const dato=d=>d?new Date(d+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short'}):'';
 const API='https://api.gbif.org/v1/',SET={datasetKey:'b124e1e0-4755-430f-9eab-894f25a9b59c',classKey:212};
-let meta=null,cache={},demo=false,kept=null,all=false,ticket=0,busy=false,gen=0;
+let meta=null,cache={},demo=false,kept=null,all=false,ticket=0,busy=false,gen=0,form=false,step=null;
 let S={y:String(NOW),l:'t',sel:{}};
 
 /* --- lokal lagring, med minnet som reserve --- */
@@ -105,7 +113,7 @@ const search=q=>api('occurrence/search',{...SET,...q});
 async function pool(list,n,f){const out=[];let i=0;await Promise.all(Array.from({length:Math.min(n,list.length)},async()=>{while(i<list.length){const k=i++;out[k]=await f(list[k],k)}}));return out}
 const binom=v=>{const w=String(v||'').trim().split(/\s+/);if(w.length<2||w.some(x=>/^[x×]$/i.test(x))||!/^[A-Za-z]+$/.test(w[0])||!/^[a-z-]{3,}$/.test(w[1]))return null;const s=cap(w[0].toLowerCase())+' '+w[1];return SYN[s]||s};
 const yearsOf=async name=>Object.fromEntries((await search({recordedBy:name,limit:0,facet:'year',facetLimit:300})).facets?.[0]?.counts.map(c=>[c.name,c.count])||[]);
-async function quick(y){const q={recordedBy:meta.name,limit:0,facet:'verbatimScientificName',facetLimit:2000};if(y!=='alle')q.year=y;const c=(await search(q)).facets?.[0]?.counts||[];return new Set(c.map(x=>binom(x.name)).filter(Boolean)).size}
+async function quick(y){const q={recordedBy:meta.name,limit:0,facet:'verbatimScientificName',facetLimit:1000};if(y!=='alle')q.year=y;const c=(await search(q)).facets?.[0]?.counts||[];return new Set(c.map(x=>binom(x.name)).filter(Boolean)).size}
 async function fetchYear(y,name,tick){
   const first=await search({recordedBy:name,year:y,limit:300,offset:0}),off=[];for(let o=300;o<first.count;o+=300)off.push(o);
   let done=1;tick?.(done/(off.length+1));
@@ -121,12 +129,36 @@ async function fetchYear(y,name,tick){
   await pool(Object.entries(names).filter(x=>x[1]),6,async([s,key])=>{try{const v=(await api('species/'+key+'/vernacularNames',{limit:300})).results.find(x=>/^(nob|nor)$/.test(x.language));if(v)for(const e of m.values())if(e.s===s)e.n=v.vernacularName.toLowerCase()}catch{}});
   return[...m.values()];
 }
+/* --- hvem: navn og ev. steder. Funn hos GBIF har ingen observatør-ID, så personer med samme navn skilles på sted.
+   places = [{v:"Agder", t:"f"}], der t er f=fylke, k=kommune, l=lokalitet, a=kommune eller lokalitet --- */
+const word=(v,s)=>new RegExp('(^|[^\\p{L}])'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^\\p{L}])','iu').test(s||'');
+const hits=(r,p)=>p.t==='f'?r.f.toLowerCase()===p.v.toLowerCase():p.t==='k'?word(p.v,r.k):p.t==='l'?word(p.v,r.l):word(p.v,r.k)||word(p.v,r.l);
+const own=rs=>meta?.places?.length?rs.filter(r=>meta.places.some(p=>hits(r,p))):rs;
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+const installed=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const cookie=(v,age)=>{try{document.cookie='artsoversikt='+encodeURIComponent(v)+';path='+location.pathname.replace(/[^/]*$/,'')+';max-age='+age+';samesite=strict'+(location.protocol==='https:'?';secure':'')}catch{}};
+function remember(){ // reserve i tilfelle IndexedDB tømmes, og overføring fra Safari til appen på Hjem-skjermen
+  const v=JSON.stringify({name:meta.name,places:meta.places||[]});try{localStorage.setItem('artsoversikt',v)}catch{}
+  ios&&!installed()?cookie(v,2592e3):cookie('',0);navigator.storage?.persist?.().catch(()=>{});
+}
+function recall(){const c=[()=>localStorage.getItem('artsoversikt'),()=>decodeURIComponent(document.cookie.match(/(?:^|; )artsoversikt=([^;]+)/)?.[1]||'')];
+  for(const f of c)try{const o=JSON.parse(f()||'null');if(o&&typeof o.name==='string'&&o.name)return{name:o.name,places:(Array.isArray(o.places)?o.places:[]).filter(p=>typeof p?.v==='string'&&/^[fkla]$/.test(p.t))}}catch{}return null}
+function unremember(){try{localStorage.removeItem('artsoversikt')}catch{}cookie('',0)}
+async function whereIs(name){ // hvor navnet har funn, fra GBIFs opptelling
+  const j=await search({recordedBy:name,limit:0,facet:'locality',facetLimit:1000}),c=(j.facets?.[0]?.counts||[]),k=new Map,l=[];
+  const s=(await search({recordedBy:name,limit:0,facet:'stateProvince',facetLimit:100})).facets?.[0]?.counts||[];
+  for(const x of c){const p=x.name.split(', ');if(p.length>2&&/^[A-ZÆØÅ][a-zæøå]{1,2}$/.test(p.at(-1))){k.set(p.at(-2),(k.get(p.at(-2))||0)+x.count);l.push(p.slice(0,-2).join(', '))}else l.push(x.name)}
+  return{f:s.map(x=>[x.name,x.count]),k:[...k].sort((a,b)=>b[1]-a[1]),l,full:c.length>=1000};
+}
+function resolve(w,v){const q=v.toLowerCase(),f=w.f.find(x=>x[0].toLowerCase()===q);if(f)return{v:f[0],t:'f'};
+  const k=w.k.find(x=>x[0].toLowerCase()===q);if(k)return{v:k[0],t:'k'};
+  if(w.k.some(x=>word(v,x[0])))return{v,t:'k'};if(w.l.some(x=>word(v,x)))return{v,t:'l'};return w.full?{v,t:'a'}:null}
 const flight={};
 async function year(y,tick){
   if(cache[y])return cache[y];const g=gen,name=meta.name,hit=await load('y'+y);
   if(g!==gen)throw Error('avbrutt');
-  if(hit&&hit.name===name&&hit.count===meta.years[y])return cache[y]=hit.rows;
-  return flight[y+name]??=(async()=>{try{const count=meta.years[y],rs=await fetchYear(y,name,tick);if(g===gen){cache[y]=rs;store('y'+y,{name,count,rows:rs})}return rs}finally{delete flight[y+name]}})();
+  if(hit&&hit.name===name&&hit.count===meta.years[y])return cache[y]=own(hit.rows);
+  return flight[y+name]??=(async()=>{try{const count=meta.years[y],rs=await fetchYear(y,name,tick);if(g===gen){store('y'+y,{name,count,rows:rs});return cache[y]=own(rs)}return own(rs)}finally{delete flight[y+name]}})();
 }
 async function rows(y,tick){
   if(cache[y])return cache[y];
@@ -138,22 +170,28 @@ async function rows(y,tick){
 const key=r=>S.l==='t'?'':S.l==='f'?r.f:S.l==='k'?r.k+'\t'+r.f:r.l+'\t'+r.k;
 function species(rs){const m=new Map;for(const r of rs){const o=m.get(r.s);if(!o)m.set(r.s,{...r});else{o.c+=r.c;if(r.d&&(!o.d||r.d<o.d))o.d=r.d}}return[...m.values()].sort((a,b)=>cmp(a.n||a.s,b.n||b.s))}
 
+/* 4 og 5 siffer får mindre skrift, så tallet alltid får plass i bredden */
+new MutationObserver(()=>{const n=$('num').textContent.length;$('num').className=n>4?'x5':n>3?'x4':''}).observe($('num'),{childList:true,characterData:true,subtree:true});
 function chrome(){
   const ys=[...new Set([String(NOW),...Object.keys(meta?.years||{}),...(S.y==='alle'?[]:[S.y])])].sort().reverse();
   $('year').replaceChildren(...['alle',...ys].map(y=>{const o=el('option',y==='alle'?'Alle år':y);o.value=y;return o}));$('year').value=S.y;
   const i=ys.indexOf(S.y);$('prev').disabled=i<0||i>=ys.length-1;$('next').disabled=i<=0;
   $('prev').onclick=()=>{S.y=ys[i+1];draw()};$('next').onclick=()=>{S.y=ys[i-1];draw()};
   for(const b of $('lv').children)b.setAttribute('aria-pressed',b.dataset.l===S.l);
-  $('demo').textContent=demo?'Avslutt eksempelet':'Se eksempel';$('forget').hidden=!meta||demo;$('go').hidden=$('who').disabled=demo;
+  $('demo').textContent=demo?'Avslutt eksempelet':'Se eksempel';
+  const has=!!meta&&!demo;$('me').hidden=!has||form||!!step;$('edit2').hidden=!has||form||!!step;document.querySelector('main').classList.toggle('ed',form||!!step);$('f').hidden=demo||has&&!form||!!step;$('st').hidden=demo||!step;$('stop').hidden=!has;$('demo').hidden=has||!!step;
+  if(!meta&&!demo)$('lab').textContent=step?'Svar på spørsmålet nedenfor':'Skriv inn navnet ditt i feltet nedenfor og trykk ‘Neste’';
+  if(has)$('mt').textContent='Viser funn for '+meta.name+(meta.places?.length?'. Steder: '+meta.places.map(p=>p.v).join(', '):'')+'.';
   $('ref').hidden=!meta||demo;$('ref').disabled=busy;$('ref').classList.toggle('on',busy);$('ref').lastChild.textContent=busy?'Oppdaterer …':'Oppdater';
-  $('rs2').textContent=!demo&&meta?.checked?meta.name+', sjekket '+new Date(meta.checked).toLocaleString('nb-NO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+  $('rs2').textContent=!demo&&meta?.checked?meta.name+(meta.places?.length?' ('+meta.places.slice(0,2).map(p=>p.v).join(', ')+(meta.places.length>2?' m.fl.':'')+')':'')+', sjekket '+new Date(meta.checked).toLocaleString('nb-NO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 }
 async function draw(){
   chrome();const my=++ticket,yt=S.y==='alle'?'alle år':S.y;
-  if(!meta){$('num').textContent='–';$('lab').textContent='Skriv navnet ditt for å starte';$('sub').textContent='';$('rs').hidden=$('ss').hidden=true;return}
+  $('num').hidden=!meta;
+  if(!meta){$('sub').textContent='';$('rs').hidden=$('ss').hidden=true;return}
   let rs=cache[S.y];
   if(!rs){$('rs').hidden=$('ss').hidden=true;$('num').textContent='…';$('lab').textContent='Henter '+yt;$('sub').textContent='';
-    if(S.l==='t'&&!demo)quick(S.y).then(n=>{if(my===ticket&&!cache[S.y]){$('num').textContent=n;$('lab').textContent=(n===1?'fugleart':'fuglearter')+(S.y==='alle'?', alle år':' i '+S.y)}}).catch(()=>{});
+    if(S.l==='t'&&!demo&&!meta.places?.length)quick(S.y).then(n=>{if(my===ticket&&!cache[S.y]){$('num').textContent=n;$('lab').textContent=(n===1?'fugleart':'fuglearter')+(S.y==='alle'?', alle år':' i '+S.y)}}).catch(()=>{});
     try{rs=await rows(S.y,p=>{if(my===ticket)$('sub').textContent='Henter steder og artsliste … '+p+' %'})}
     catch(e){if(my!==ticket)return;$('num').textContent='–';$('lab').textContent='Får ikke kontakt med GBIF';$('sub').textContent=window.claude?'Forhåndsvisningen i Claude kan ikke hente data. Bruk «Se eksempel», eller åpne appen utenfor Claude.':'Sjekk nettet og prøv igjen.';return}}
   if(my!==ticket)return;
@@ -189,21 +227,46 @@ async function refresh(full){
   finally{busy=false;if(g===gen)draw();else chrome()}
 }
 $('ref').onclick=()=>refresh(true);
+const NOPE=()=>window.claude?'Forhåndsvisningen i Claude kan ikke hente data. Bruk «Se eksempel», eller åpne appen utenfor Claude.':'Får ikke kontakt med GBIF. Sjekk nettet og prøv igjen.';
+/* Steg 1: navn. Steg 2: brukeren ser hvor navnet har funn, og må oppgi sted hvis ikke alle funnene er egne. */
 $('f').onsubmit=async e=>{e.preventDefault();const name=$('who').value.trim().replace(/\s+/g,' ');if(!name||busy)return;busy=true;say('Leter etter funn …');$('go').disabled=true;
-  try{const ys=await yearsOf(name);if(!Object.keys(ys).length)say(`Fant ingen fuglefunn på «${name}». Sjekk at navnet er skrevet nøyaktig som i Artsobservasjoner.`);
-    else{gen++;await wipe();cache={};meta={name,years:ys,checked:Date.now()};await store('meta',meta);S={y:String(NOW),l:'t',sel:{}};say('');busy=false;draw();scrollTo(0,0)}}
-  catch{say(window.claude?'Forhåndsvisningen i Claude kan ikke hente data. Bruk «Se eksempel», eller åpne appen utenfor Claude.':'Får ikke kontakt med GBIF. Sjekk nettet og prøv igjen.')}
-  finally{busy=false;$('go').disabled=false;chrome()}};
-$('forget').onclick=async()=>{gen++;await wipe();meta=null;cache={};$('who').value='';S={y:String(NOW),l:'t',sel:{}};draw();say('Navn og funn er slettet fra denne enheten.')};
-$('demo').onclick=()=>{gen++;if(demo){demo=false;({meta,cache}=kept)}else{kept={meta,cache};demo=true;cache={};meta={name:'',years:{}};
+  try{const[ys,w]=await Promise.all([yearsOf(name),whereIs(name)]);if(!Object.keys(ys).length)say(`Fant ingen fuglefunn på «${name}». Sjekk at navnet er skrevet nøyaktig som i Artsobservasjoner.`);
+    else{step={name,ys,w,places:meta?.name===name?[...meta.places||[]]:[]};say('');showStep(step.places.length>0)}}
+  catch{say(NOPE())}
+  finally{busy=false;$('go').disabled=false;chrome();if(step)$('s1').focus()}};
+function showStep(many){
+  const{name,w}=step,tot=Object.values(step.ys).reduce((a,b)=>a+b,0),li=(a,b)=>{const x=el('li',a);x.append(el('b',b.toLocaleString('nb-NO')));return x};
+  $('s1').textContent=`Er alle ${tot.toLocaleString('nb-NO')} funnene på «${name}» dine?`;
+  const L=w.k.length?w.k:w.f;$('sl').replaceChildren(...L.slice(0,6).map(x=>li(...x)),...(L.length>6?[li(`${L.length-6} andre kommuner`,L.slice(6).reduce((a,x)=>a+x[1],0))]:[]));
+  $('pd').replaceChildren(...[...w.f,...w.k].map(x=>{const o=el('option');o.value=x[0];return o}));
+  $('ask').hidden=many;$('pf').hidden=!many;$('pl').value='';chips();
+}
+function chips(){$('chips').replaceChildren(...step.places.map((p,i)=>{const li=el('li'),b=el('button',p.v+' ×');b.type='button';b.setAttribute('aria-label','Fjern '+p.v);b.onclick=()=>{step.places.splice(i,1);chips()};li.append(b);return li}));$('done').disabled=!step.places.length}
+function addPlace(){let ok=true;for(const v of $('pl').value.split(',').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean)){const p=resolve(step.w,v);
+    if(!p){ok=false;say(`Fant ingen funn på «${step.name}» i ${v}. Prøv kommunen eller fylket.`)}else if(!step.places.some(x=>x.v===p.v&&x.t===p.t))step.places.push(p)}
+  if(ok){$('pl').value='';say('')}chips();return ok}
+$('many').onclick=()=>{showStep(true);$('pl').focus()};$('mine').onclick=()=>{step.places=[];finish()};
+$('pf').onsubmit=e=>{e.preventDefault();addPlace()};$('done').onclick=()=>{if(addPlace()&&step.places.length)finish()};
+$('back').onclick=()=>{step=null;form=!!meta;say('');chrome();$('who').focus()};
+$('edit2').onclick=$('edit').onclick=()=>{form=true;$('who').value=meta.name;chrome();$('who').focus()};$('stop').onclick=()=>{form=false;say('');chrome()};
+async function use(name,ys,places){gen++;if(meta?.name!==name)await wipe();cache={};meta={name,places,years:ys,checked:Date.now()};await store('meta',meta);remember();step=null;form=false;S={y:String(NOW),l:'t',sel:{}}}
+async function finish(){const s=step;await use(s.name,s.ys,s.places);say('');draw();scrollTo(0,0)}
+$('forget').onclick=async()=>{gen++;await wipe();unremember();meta=null;cache={};form=false;$('who').value='';S={y:String(NOW),l:'t',sel:{}};draw();say('Navn, sted og funn er slettet fra denne enheten.')};
+$('demo').onclick=()=>{gen++;step=null;if(demo){demo=false;({meta,cache}=kept)}else{kept={meta,cache};demo=true;cache={};meta={name:'',years:{}};
   let x=7;const rnd=()=>(x=x*16807%2147483647)/2147483647,A=[['Rogaland','Klepp','Orrevatnet',.6],['Rogaland','Klepp','Revtangen',.5],['Rogaland','Stavanger','Mosvatnet',.35],['Agder','Farsund','Lista fyr',.5],['Agder','Kristiansand','Ravnedalen',.2],['Finnmark','Vadsø','Vadsøya',.25]],K=Object.keys(NO);cache.alle=[];
   for(let y=NOW-2;y<=NOW;y++){meta.years[y]=1;cache[y]=[];for(const s of K){const p=.15+rnd()*.8;for(const[f,k,l,w]of A)if(rnd()<w*p)cache[y].push({s,n:NO[s],f,k,l,c:1+Math.floor(rnd()*9),d:`${y}-${String(1+Math.floor(rnd()*11)).padStart(2,'0')}-${String(1+Math.floor(rnd()*28)).padStart(2,'0')}`})}cache.alle.push(...cache[y])}}
   S={y:String(NOW),l:'t',sel:{}};say('');draw();scrollTo(0,0)};
 $('year').onchange=e=>{S.y=e.target.value;draw()};
 $('lv').onclick=e=>{const l=e.target.dataset.l;if(l){S.l=l;all=false;$('q').value='';draw()}};
 $('q').oninput=()=>draw();$('more').onclick=()=>{all=!all;draw()};
-/* Oppstart: vis lagrede tall straks, og se etter nye funn hvis det er over en time siden sist. */
-(async()=>{const m=await load('meta');if(m&&!meta&&!demo){meta=m;$('who').value=m.name}draw();if(meta&&!demo&&Date.now()-meta.checked>36e5)refresh(false)})();
+/* Oppstart: vis lagrede tall straks, og se etter nye funn hvis det er over en time siden sist.
+   Mangler funnene, men navnet er husket (f.eks. rett etter at appen er lagt på Hjem-skjermen), hentes alt på nytt. */
+(async()=>{const m=await load('meta');if(meta||demo)return;
+  if(m){meta=m;remember();draw();if(Date.now()-m.checked>36e5)refresh(false);return}
+  const o=recall();draw();if(!o)return;$('who').value=o.name;busy=true;$('go').disabled=true;say('Henter funnene for '+o.name+' …');
+  try{const ys=await yearsOf(o.name);if(!meta&&!demo&&!step&&Object.keys(ys).length)await use(o.name,ys,o.places);say('')}catch{say(NOPE())}
+  finally{busy=false;$('go').disabled=false;draw()}
+})();
 if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
