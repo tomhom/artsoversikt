@@ -17,7 +17,7 @@ Legg alle filene i samme mappe på en nettside med https, for eksempel GitHub Pa
 Ved ny versjon: øk tallet i `V` øverst i `sw.js`.
 
 ## Begrensninger
-- GBIF ligger etter Artsobservasjoner, ofte en uke eller mer.
+- GBIF oppdateres omtrent ukentlig. De ferskeste funnene hentes derfor fra Artskarts åpne API. Artsdatabanken har varslet nytt API i 2027; hvis det gamle forsvinner, virker appen videre med GBIF alene, men de siste dagene vil mangle til koden er oppdatert.
 - Personer med samme navn som registrerer på samme sted, kan ikke skilles.
 - Første henting er på omtrent 5 MB per 1000 funn.
 
